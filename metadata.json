@@ -1,0 +1,6 @@
+{
+  "name": "NeuroMultiplicas - Tablas Mágicas",
+  "description": "Aplicación educativa interactiva para niños para aprender las tablas de multiplicar mediante neurociencia, memoria visual, gamificación, ritmos musicales y panel parental.",
+  "requestFramePermissions": ["notifications"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
