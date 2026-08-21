@@ -17,6 +17,7 @@ import { VisualGridBuilder } from './components/VisualGridBuilder';
 import { CosmicRaceGame } from './components/CosmicRaceGame';
 import { PythagorasMystery } from './components/PythagorasMystery';
 import { RhythmSongPlayer } from './components/RhythmSongPlayer';
+import { ComplexMultiplicationBoard } from './components/ComplexMultiplicationBoard';
 import { NeuroDailyChallenge } from './components/NeuroDailyChallenge';
 import { ParentalDashboard } from './components/ParentalDashboard';
 import { BadgesAndRewardsModal } from './components/BadgesAndRewardsModal';
@@ -209,6 +210,8 @@ export default function App() {
               ? 'La tabla de multiplicar tiene simetría de espejo: 4 × 7 y 7 × 4 son gemelos idénticos.'
               : activeTab === 'rhythm-songs'
               ? 'Cantar en voz alta activa tu memoria auditiva y motora a la vez.'
+              : activeTab === 'complex-board'
+              ? 'En multiplicaciones en columna, no olvides dejar el espacio de las decenas antes de multiplicar la segunda fila.'
               : 'Practica 5 a 10 minutos cada día para transformar números en recuerdos indestructibles.'
           }
         />
@@ -218,6 +221,7 @@ export default function App() {
           <TableSelector
             progress={progress}
             onSelectTable={handleSelectTable}
+            onOpenComplexBoard={() => setActiveTab('complex-board')}
           />
         )}
 
@@ -250,6 +254,12 @@ export default function App() {
 
         {activeTab === 'rhythm-songs' && (
           <RhythmSongPlayer
+            onEarnReward={handleEarnReward}
+          />
+        )}
+
+        {activeTab === 'complex-board' && (
+          <ComplexMultiplicationBoard
             onEarnReward={handleEarnReward}
           />
         )}

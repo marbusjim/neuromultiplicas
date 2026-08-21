@@ -7,7 +7,9 @@ import {
   Lightbulb, 
   Music, 
   CheckCircle, 
-  AlertCircle 
+  AlertCircle,
+  Calculator,
+  ArrowRight
 } from 'lucide-react';
 import { UserProgress, TableMastery } from '../types';
 import { MULTIPLICATION_TABLES } from '../data/multiplicationData';
@@ -16,14 +18,50 @@ import { sound } from '../utils/audio';
 interface TableSelectorProps {
   progress: UserProgress;
   onSelectTable: (tableNum: number, mode: 'learn' | 'practice') => void;
+  onOpenComplexBoard?: () => void;
 }
 
 export const TableSelector: React.FC<TableSelectorProps> = ({
   progress,
-  onSelectTable
+  onSelectTable,
+  onOpenComplexBoard
 }) => {
   return (
     <div className="max-w-6xl mx-auto space-y-6">
+      {/* Featured Banner: Cuaderno de Multiplicación de Varias Cifras */}
+      {onOpenComplexBoard && (
+        <div 
+          onClick={onOpenComplexBoard}
+          className="bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 rounded-3xl p-5 sm:p-6 text-white shadow-xl hover:shadow-2xl transition-all cursor-pointer transform hover:-translate-y-0.5 border-4 border-amber-300 relative overflow-hidden group"
+        >
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4 relative z-10">
+            <div className="flex items-center gap-4">
+              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-3xl sm:text-4xl shadow-inner group-hover:scale-110 transition-transform">
+                📖
+              </div>
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="bg-white text-orange-700 text-[11px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-xs">
+                    ¡Nuevo Modo Escolar!
+                  </span>
+                  <span className="text-amber-100 text-xs font-bold">2, 3, 4 y 5 Cifras hasta 1,000,000</span>
+                </div>
+                <h3 className="text-xl sm:text-2xl font-black mt-1 text-white">
+                  Multiplicación en Columna Vertical (Cuaderno)
+                </h3>
+                <p className="text-amber-100 text-xs sm:text-sm mt-0.5 max-w-xl">
+                  Practica con ejercicios como 346 × 213, llenando los casilleros de productos parciales y sumas con retroalimentación instantánea.
+                </p>
+              </div>
+            </div>
+            <button className="px-5 py-2.5 bg-amber-950 hover:bg-black text-amber-300 font-black rounded-2xl shadow-md text-xs sm:text-sm flex items-center gap-2 transition-all shrink-0">
+              <span>Abrir Cuaderno</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Title & Introduction */}
       <div className="text-center space-y-2">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-indigo-50 border border-indigo-200 rounded-full text-xs font-black text-indigo-700">

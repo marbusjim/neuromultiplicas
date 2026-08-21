@@ -5,6 +5,7 @@ export type GameTab =
   | 'cosmic-game' 
   | 'pythagoras' 
   | 'rhythm-songs' 
+  | 'complex-board'
   | 'daily-challenge' 
   | 'parent-dashboard' 
   | 'rewards';

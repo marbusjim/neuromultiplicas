@@ -14,7 +14,8 @@ import {
   Brain, 
   Compass, 
   HelpCircle,
-  Volume1
+  Volume1,
+  Calculator
 } from 'lucide-react';
 import { UserProgress, GameTab, Mascot } from '../types';
 import { sound } from '../utils/audio';
@@ -176,6 +177,19 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             <Music className="w-4 h-4" />
             <span>Canciones</span>
+          </button>
+
+          <button
+            id="nav-complex-btn"
+            onClick={() => onTabChange('complex-board')}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-black text-xs sm:text-sm transition-all whitespace-nowrap ${
+              activeTab === 'complex-board'
+                ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-md shadow-orange-200 ring-2 ring-amber-300'
+                : 'text-amber-900 bg-amber-50 hover:bg-amber-100 border border-amber-200'
+            }`}
+          >
+            <Calculator className="w-4 h-4 text-orange-600" />
+            <span>Varias Cifras (1M) 📖</span>
           </button>
 
           <button
